@@ -1,0 +1,6 @@
+{
+  "name": "Mr Texas Grill",
+  "description": "Official website and online menu for Mr Texas Grill in Johar Town, Lahore. Flame-grilled specialties, appetizers, stuffed chicken, sandwiches, beverages, and 13 house sauces open until 1:00 AM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

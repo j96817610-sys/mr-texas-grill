@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ember-bg: #090909;
+  --color-ember-surface: #17110D;
+  --color-ember-card: #1C1510;
+  --color-grill-red: #D71920;
+  --color-grill-gold: #FFB800;
+  --color-warm-ivory: #FFFFFF;
+  --color-warm-muted: #BDBDBD;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #090909;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth GPU-composited sizzle pan & flame warmth for the hero steak loop */
+@keyframes hero-steak-pan {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes flame-flicker {
+  0% {
+    opacity: 0.24;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  18% {
+    opacity: 0.46;
+    transform: scale(1.04) translate3d(0, -3px, 0);
+  }
+  37% {
+    opacity: 0.30;
+    transform: scale(0.99) translate3d(1px, -1px, 0);
+  }
+  58% {
+    opacity: 0.52;
+    transform: scale(1.06) translate3d(-1px, -5px, 0);
+  }
+  79% {
+    opacity: 0.32;
+    transform: scale(1.01) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 0.24;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flame-tongue-rise {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.94) scaleX(0.98) translate3d(0, 4px, 0);
+  }
+  45% {
+    opacity: 0.68;
+    transform: scaleY(1.12) scaleX(1.03) translate3d(-3px, -8px, 0);
+  }
+  75% {
+    opacity: 0.48;
+    transform: scaleY(1.02) scaleX(0.96) translate3d(2px, -3px, 0);
+  }
+}
+
+.animate-steak-loop {
+  animation: hero-steak-pan 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-flame-glow {
+  animation: flame-flicker 1.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.animate-flame-tongue {
+  animation: flame-tongue-rise 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-steak-loop,
+  .animate-flame-glow,
+  .animate-flame-tongue {
+    animation: none !important;
+  }
+}
